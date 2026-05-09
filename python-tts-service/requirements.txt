@@ -1,0 +1,6 @@
+flask
+flasgger
+pyttsx3
+pypiwin32
+pydub
+ffmpeg-python

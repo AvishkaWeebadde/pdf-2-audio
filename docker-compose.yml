@@ -1,0 +1,57 @@
+services:
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-avishka123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  tts-service:
+    build: ./python-tts-service
+    ports:
+      - "5000:5000"
+    volumes:
+      - shared_data:/shared_data
+    environment:
+      AUDIO_TEMP_DIR: /shared_data/audio_files2
+      AUDIO_OUTPUT_DIR: /shared_data/combined_audio
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  spring-service:
+    build: ./aw.reader
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      tts-service:
+        condition: service_healthy
+    volumes:
+      - shared_data:/shared_data
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/postgres
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-avishka123}
+      PYTHON_TTS_URL: http://tts-service:5000/tts
+      PYTHON_COMBINE_URL: http://tts-service:5000/combine
+      STORAGE_LOCATION: /shared_data/upload_dir
+      AUDIO_TEMP_DIR: /shared_data/audio_files2
+      AUDIO_OUTPUT_DIR: /shared_data/combined_audio
+
+volumes:
+  postgres_data:
+  shared_data:

@@ -1,0 +1,20 @@
+# Spring Boot subproject tracked by its own repo
+aw.reader/
+
+# Shared data - large files, not tracked
+shared_data/
+
+# Backups
+backup/
+backup2/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+
+# IDE
+.idea/
+*.iml
