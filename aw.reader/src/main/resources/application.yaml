@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: aw.reader
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:avishka123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: ${DB_DDL_AUTO:update}
+    show-sql: ${DB_SHOW_SQL:false}
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:50MB}
+      max-request-size: ${MAX_REQUEST_SIZE:50MB}
+
+  thymeleaf:
+    check-template-location: false
+
+logging:
+  level:
+    root: INFO
+    fenix.aw.reader: ${APP_LOG_LEVEL:INFO}
+    org.springframework.web: WARN
+    org.hibernate: WARN
+
+server:
+  error:
+    include-message: always
+  port: ${SERVER_PORT:8080}
+
+storage:
+  location: ${STORAGE_LOCATION:../shared_data/upload_dir}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+  api-docs:
+    path: /api-docs
+
+python:
+  tts:
+    url: ${PYTHON_TTS_URL:http://localhost:5000/tts}
+  combine:
+    url: ${PYTHON_COMBINE_URL:http://localhost:5000/combine}
+
+tts:
+  batch:
+    size: ${TTS_BATCH_SIZE:5}
+
+pdf:
+  chunk:
+    size: ${PDF_CHUNK_SIZE:2000}
+
+audio:
+  temp:
+    dir: ${AUDIO_TEMP_DIR:../shared_data/audio_files2}
+  output:
+    dir: ${AUDIO_OUTPUT_DIR:../shared_data/combined_audio}
+  retention:
+    days: ${AUDIO_RETENTION_DAYS:7}
